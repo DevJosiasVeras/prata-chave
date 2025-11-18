@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient, Material } from '@prisma/client'
 import { hash } from 'bcryptjs'
 
 const prisma = new PrismaClient()
@@ -49,7 +49,7 @@ async function main() {
       sku: 'AN-OURO-001',
       nome: 'Anel Solitário Ouro 18k',
       descricao: 'Anel clássico solitário em ouro 18k com pedra zircônia.',
-      material: 'OURO_18K',
+      material: Material.OURO_18K,
       categoria: 'Anéis',
       precoUnitario: 1200.00,
       precoVarejoSugerido: 2500.00,
@@ -63,7 +63,7 @@ async function main() {
       sku: 'AN-PRATA-001',
       nome: 'Aliança Prata 925 Batida',
       descricao: 'Aliança em prata 925 com acabamento batido artesanal.',
-      material: 'PRATA_925',
+      material: Material.PRATA_925,
       categoria: 'Alianças',
       precoUnitario: 150.00,
       precoVarejoSugerido: 300.00,
@@ -77,7 +77,7 @@ async function main() {
       sku: 'AN-ACO-001',
       nome: 'Anel Aço Inox Minimalista',
       descricao: 'Anel em aço inoxidável cirúrgico, design minimalista.',
-      material: 'ACO_INOX',
+      material: Material.ACO_INOX,
       categoria: 'Anéis',
       precoUnitario: 50.00,
       precoVarejoSugerido: 120.00,
@@ -92,10 +92,7 @@ async function main() {
     await prisma.product.upsert({
       where: { sku: p.sku },
       update: {},
-      create: {
-        ...p,
-        material: p.material as any
-      },
+      create: p,
     })
   }
 

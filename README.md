@@ -1,36 +1,194 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prata Chave - E-commerce de Joias
 
-## Getting Started
+E-commerce completo para venda de joias em Ouro 18k, Prata 925 e Aço Inox, com sistema de gestão administrativa, catálogo público e integração com WhatsApp.
 
-First, run the development server:
+## 🚀 Tecnologias
+
+- **Next.js 15** (App Router, Server Components)
+- **NextAuth.js v5** (Autenticação)
+- **Prisma** (ORM)
+- **PostgreSQL** (Banco de dados)
+- **Three.js + React Three Fiber** (Visualização 3D)
+- **GSAP** (Animações)
+- **Tailwind CSS** (Estilização)
+- **shadcn/ui** (Componentes UI)
+- **Zod** (Validação)
+- **next-safe-action** (Server Actions type-safe)
+
+## 📋 Pré-requisitos
+
+- Node.js 18+ 
+- PostgreSQL 14+
+- npm ou yarn
+
+## 🔧 Configuração Inicial
+
+### 1. Instalar Dependências
+
+```bash
+npm install
+```
+
+### 2. Configurar Variáveis de Ambiente
+
+Copie o arquivo `.env.example` para `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Edite o arquivo `.env` com suas configurações:
+
+```env
+# Database
+DATABASE_URL="postgresql://user:password@localhost:5432/pratachave"
+
+# NextAuth.js
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="sua-chave-secreta-aqui"
+
+# WhatsApp
+NEXT_PUBLIC_WHATSAPP="5511999999999"
+
+# Google Analytics / Tag Manager (opcional)
+NEXT_PUBLIC_GTM_ID="GTM-XXXXXX"
+NEXT_PUBLIC_GTAG_ID="G-XXXXXXXXXX"
+```
+
+**Importante:**
+- Substitua `user:password` pelas credenciais do seu PostgreSQL
+- Gere uma `NEXTAUTH_SECRET` segura usando:
+  ```bash
+  openssl rand -base64 32
+  ```
+- Ajuste o número do WhatsApp conforme necessário
+
+### 3. Configurar Banco de Dados
+
+Crie o banco de dados PostgreSQL:
+
+```bash
+createdb pratachave
+```
+
+Execute as migrations:
+
+```bash
+npx prisma migrate dev --name init
+```
+
+Execute o seed para popular dados iniciais:
+
+```bash
+npx prisma db seed
+```
+
+### 4. Iniciar o Servidor de Desenvolvimento
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 👤 Credenciais de Acesso
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Após executar o seed, você pode fazer login com:
 
-## Learn More
+- **Admin:**
+  - Email: `admin@pratachave.com`
+  - Senha: `Admin123!`
 
-To learn more about Next.js, take a look at the following resources:
+- **Revendedor (teste):**
+  - Email: `revendedor@teste.com`
+  - Senha: `Admin123!`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Varejista (teste):**
+  - Email: `varejista@teste.com`
+  - Senha: `Admin123!`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Estrutura do Projeto
 
-## Deploy on Vercel
+```
+pratachave/
+├── prisma/
+│   ├── schema.prisma      # Schema do banco de dados
+│   └── seed.ts            # Dados iniciais
+├── src/
+│   ├── app/
+│   │   ├── actions/       # Server Actions
+│   │   ├── api/           # API Routes
+│   │   ├── catalogo/      # Página pública de catálogo
+│   │   ├── dashboard/     # Dashboard administrativo
+│   │   ├── login/         # Página de login
+│   │   └── page.tsx      # Landing page
+│   ├── components/
+│   │   ├── 3d/           # Componentes 3D (Three.js)
+│   │   ├── auth/        # Componentes de autenticação
+│   │   ├── catalog/     # Componentes do catálogo
+│   │   ├── dashboard/   # Componentes do dashboard
+│   │   ├── layout/      # Header, Footer
+│   │   ├── sections/    # Seções da landing page
+│   │   └── ui/          # Componentes shadcn/ui
+│   ├── lib/
+│   │   ├── auth/        # Configuração NextAuth
+│   │   ├── prisma.ts    # Cliente Prisma
+│   │   └── utils.ts     # Utilitários
+│   └── middleware.ts    # Proteção de rotas
+└── public/              # Arquivos estáticos
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎯 Funcionalidades
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Público
+- ✅ Landing page com hero 3D interativo
+- ✅ Catálogo de produtos com filtros
+- ✅ Preços dinâmicos por tipo de usuário
+- ✅ Integração com WhatsApp
+
+### Dashboard (Admin)
+- ✅ Visão geral com métricas
+- ✅ Gestão de usuários (aprovação de revendedores)
+- ✅ CRUD completo de produtos
+- ✅ Gestão de pedidos
+- ✅ Estrutura do scraper (preparada para implementação)
+
+## 🔐 Roles e Permissões
+
+- **ADMIN**: Acesso completo ao dashboard
+- **REVENDEDOR**: Preços de atacado, requer aprovação
+- **VAREJISTA**: Preços de varejo sugerido
+
+## 🛠️ Comandos Úteis
+
+```bash
+# Desenvolvimento
+npm run dev
+
+# Build de produção
+npm run build
+
+# Iniciar produção
+npm start
+
+# Lint
+npm run lint
+
+# Prisma Studio (visualizar dados)
+npx prisma studio
+
+# Gerar Prisma Client
+npx prisma generate
+```
+
+## 📝 Próximos Passos
+
+- [ ] Implementar lógica do scraper
+- [ ] Adicionar upload de imagens (Cloudinary/S3)
+- [ ] Implementar sistema de favoritos
+- [ ] Adicionar testes automatizados
+- [ ] Implementar notificações por email
+
+## 📄 Licença
+
+Este projeto é privado e proprietário.
